@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Telegram Messages Mini App{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="nav">
+        <div class="nav-left">
+          <div class="brand">Telegram Mini App</div>
+          <a href="/" class="{% if request.path == '/' %}active{% endif %}">Дашборд</a>
+          <a href="/messages" class="{% if request.path.startswith('/messages') %}active{% endif %}">Сообщения</a>
+        </div>
+        <div class="muted small">DB: <span class="pill">{{ config.get('DB_PATH', '') }}</span></div>
+      </div>
+
+      <div class="panel">
+        {% block content %}{% endblock %}
+      </div>
+    </div>
+  </body>
+</html>
+

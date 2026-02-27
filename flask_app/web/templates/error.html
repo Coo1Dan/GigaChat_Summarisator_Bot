@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Ошибка — Telegram DB{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="muted">{{ title }}</div>
+    <div class="kpi">Что-то пошло не так</div>
+    <div class="muted prewrap" style="margin-top: 10px">{{ message }}</div>
+    <div class="muted small" style="margin-top: 12px">
+      Подсказка: сначала запустите Telethon‑скрипт, чтобы создалась и заполнилась `telegram_messages.db`.
+    </div>
+  </div>
+{% endblock %}
+

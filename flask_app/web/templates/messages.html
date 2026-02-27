@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Сообщения — Telegram DB{% endblock %}
+
+{% block content %}
+  <div class="controls">
+    <form method="get" action="/messages" class="controls" style="width:100%">
+      <input
+        type="text"
+        name="q"
+        value="{{ q }}"
+        placeholder="Поиск по sender или text…"
+        style="flex:1; min-width: 220px"
+      />
+      <select name="per_page">
+        {% for v in [10, 25, 50, 100, 200] %}
+          <option value="{{ v }}" {% if per_page == v %}selected{% endif %}>{{ v }} / стр</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Показать</button>
+    </form>
+  </div>
+
+  <div class="pager">
+    <div class="left muted small">
+      Всего: <span class="pill">{{ total_count }}</span>
+      Страница: <span class="pill">{{ page }}</span> / <span class="pill">{{ total_pages }}</span>
+    </div>
+    <div class="right">
+      {% set prev_page = page - 1 %}
+      {% set next_page = page + 1 %}
+      {% if page > 1 %}
+        <a class="pill" href="/messages?q={{ q|urlencode }}&per_page={{ per_page }}&page={{ prev_page }}">← Назад</a>
+      {% else %}
+        <span class="pill">← Назад</span>
+      {% endif %}
+      {% if page < total_pages %}
+        <a class="pill" href="/messages?q={{ q|urlencode }}&per_page={{ per_page }}&page={{ next_page }}">Вперёд →</a>
+      {% else %}
+        <span class="pill">Вперёд →</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <div style="overflow:auto; margin-top: 10px">
+    <table>
+      <thead>
+        <tr>
+          <th>Дата/время</th>
+          <th>Отправитель</th>
+          <th>Chat ID</th>
+          <th>Текст</th>
+          <th>Статус</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+          <tr>
+            <td><span class="pill">{{ r["date"] }}</span></td>
+            <td>
+              {% if r["sender"] %}
+                {{ r["sender"] }}
+              {% else %}
+                <span class="muted">—</span>
+              {% endif %}
+            </td>
+            <td><span class="pill">{{ r["chat_id"] }}</span></td>
+            <td class="prewrap">{{ r["text"] }}</td>
+            <td>
+              {% if r["is_summarized"] == 1 %}
+                <span class="pill good">проанализировано</span>
+              {% else %}
+                <span class="pill">не анализировалось</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        {% if rows|length == 0 %}
+          <tr>
+            <td colspan="5" class="muted">Нет сообщений по текущему фильтру.</td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
+

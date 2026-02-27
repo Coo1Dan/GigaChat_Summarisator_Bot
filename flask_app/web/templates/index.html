@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Дашборд — Telegram DB{% endblock %}
+
+{% block content %}
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="muted">Всего сообщений</div>
+      <div class="kpi">{{ stats.total_messages }}</div>
+    </div>
+    <div class="card">
+      <div class="muted">Проанализировано</div>
+      <div class="kpi good">{{ stats.analyzed_messages }}</div>
+    </div>
+    <div class="card">
+      <div class="muted">Последняя выжимка</div>
+      <div class="kpi">
+        {% if stats.last_summary_at %}
+          {{ stats.last_summary_at.strftime("%Y-%m-%d %H:%M:%S") }}
+        {% else %}
+          <span class="muted">ещё не было</span>
+        {% endif %}
+      </div>
+      <div class="muted small">Берём MAX(date) среди is_summarized=1</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 14px" class="muted">
+    Перейдите на страницу <a href="/messages">сообщений</a>, чтобы увидеть весь список.
+  </div>
+{% endblock %}
+

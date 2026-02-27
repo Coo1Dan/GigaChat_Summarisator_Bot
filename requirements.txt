@@ -1,0 +1,7 @@
+# Зависимости для всех проектов
+
+python-dotenv>=1.0.0
+pyTelegramBotAPI>=4.25.0
+requests>=2.31.0
+telethon>=1.34.0
+Flask>=3.0.0
